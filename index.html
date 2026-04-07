@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temp Mail 10 Min</title>
+    <meta
+      name="description"
+      content="Genera un correo temporal por 10 minutos y revisa mensajes en una sola página."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <header class="header hero" aria-label="Temp Mail">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <rect rx="8" width="24" height="24" fill="var(--primary)"/>
+              <path d="M6 8l6 4 6-4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <h1>Temp Mail 10 Min</h1>
+              <p>Crea un buzón temporal y revisa tu inbox en esta misma página.</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="mailbox-box">
+          <label for="mailbox-output">Correo temporal</label>
+          <div class="mailbox-row">
+            <input id="mailbox-output" type="text" readonly placeholder="Sin buzón activo" />
+            <button type="button" id="copy-btn" class="secondary">Copiar</button>
+          </div>
+          <div class="actions">
+            <button type="button" id="create-btn">Crear buzón</button>
+            <button type="button" id="refresh-btn" class="ghost" disabled>
+              Actualizar inbox
+            </button>
+            <button type="button" id="reset-btn" class="ghost">Reiniciar</button>
+          </div>
+        </div>
+
+        <section class="status-grid">
+          <article class="status-card">
+            <h2>Tiempo restante</h2>
+            <p id="ttl-output">10:00</p>
+          </article>
+          <article class="status-card">
+            <h2>Mensajes</h2>
+            <p id="message-count">0</p>
+          </article>
+        </section>
+
+        <p id="status-message" class="status" role="alert" aria-live="polite"></p>
+
+        <section>
+          <h2 class="section-title">Inbox</h2>
+          <ul id="inbox-list" class="inbox-list"></ul>
+        </section>
+
+        <section class="message-detail">
+          <h2 class="section-title">Detalle del mensaje</h2>
+          <pre id="message-detail-output">Selecciona un mensaje para verlo aquí.</pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
